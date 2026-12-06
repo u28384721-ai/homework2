@@ -1,5 +1,6 @@
 package tests;
 
+import com.codeborne.selenide.WebElementCondition;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Condition.text;
@@ -8,7 +9,7 @@ import static com.codeborne.selenide.Selenide.open;
 
 public class PracticeFormTet {
     @Test
-    void SuccessfulFormSubmissionWithRequiredFieldsTest () {
+    void SuccessfulFormSubmissionWithRequiredFieldsTest() {
         open("https://demoqa.com/automation-practice-form");
         $("[id=firstName]").setValue("Juli");
         $("[id=lastName]").setValue("Haneeva");
@@ -17,7 +18,7 @@ public class PracticeFormTet {
         $("[id=userNumber]").setValue("9876728722");
 
         $("[id=dateOfBirthInput]").click();
-        $("[aria-label=\"Choose Thursday, November 5th, 2026\"]").click();
+        $("[aria-label=\"Choose Thursday, December 24th, 2026\"]").click();
         $("[id=RightSide_Advertisement]").click();
         $("[id=hobbies-checkbox-3]").click();
 
@@ -36,6 +37,7 @@ public class PracticeFormTet {
         $("[id=react-select-4-input]").setValue("Delhi").pressEnter();
         $("[id=submit]").click();
 
-
+        $("[id=example-modal-sizes-title-lg]").shouldHave(text("Thanks for submitting the form"));
+        ;
     }
 }
